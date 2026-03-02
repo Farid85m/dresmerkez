@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heydər Əliyev Mərkəzi – Yeni Nəsil Baxış</title>
+    <style>
+        :root {
+            --primary: #004080;
+            --accent: #ff6600;
+            --dark: #0a1f44;
+            --glass: rgba(255, 255, 255, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--dark), #142f5e);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Şaquli Scrollbar Dizaynı */
+        .page::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .page::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .page::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10, 31, 68, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .new-gen {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.8;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 120px 5% 100px;
+
+            opacity: 0;
+            transform: translateX(100%);
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            /* Animasiyanın sürəti və tərzi */
+            pointer-events: none;
+            /* Aktiv olmayan səhifəyə toxunmaq olmasın */
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .main-img {
+            width: 100%;
+            max-width: 850px;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            flex-shrink: 0;
+        }
+
+        .content {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            flex-shrink: 0;
+        }
+
+        .content h2 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        /* Zaha Hadid Bölməsi */
+        .zaha-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0 20px;
+            max-width: 800px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .zaha-portrait {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            box-shadow: 0 10px 40px rgba(255, 102, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        /* Digər tikililər üçün kiçik qalereya */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 850px;
+            margin-top: 20px;
+            flex-shrink: 0;
+        }
+
+        .work-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            padding-bottom: 10px;
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .work-card p {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            padding: 0 5px;
+            color: #ddd;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 50px;
+            flex-shrink: 0;
+        }
+
+        .grid-item {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .grid-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 50px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .prev-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .next-btn {
+            background: var(--primary);
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .content h2 {
+                font-size: 1.6rem;
+            }
+
+            .works-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .img-anim {
+            transition: all 0.5s ease;
+            /* Animasiyanın müddəti və yumşaqlığı */
+        }
+
+        .img-anim:hover {
+            transform: scale(1.1);
+            /* Şəkli 10% böyüdür */
+            filter: brightness(1.2);
+            /* Şəkli bir az işıqlandırır */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            /* Kölgə əlavə edir */
+        }
+
+        .photocontent {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            flex-shrink: 0;
+        }
+
+        .photocontent h2 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="title-group">
+            <span class="new-gen">YENİ NƏSİL</span>
+            <h1>Heydər Əliyev Mərkəzi</h1>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page active" id="p1">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR57WRx5YmtGdsPw0IkQFbVx_GaSznZpeWbMw&s"
+                class="main-img" alt="Heydər Əliyev Mərkəzi Panorama">
+            <div class="content">
+                <h2>Bakının Memarlıq İncisi</h2>
+                <p>Heydər Əliyev Mərkəzi müasir Bakının ən əzəmətli simvollarından biridir. 2012-ci ildə istifadəyə
+                    verilən bu möhtəşəm tikili dünya memarlıq tarixində silinməz iz qoyub.</p>
+                <p>Binanın dizaynı Azərbaycanın milli memarlıq ənənələri ilə müasir texnologiyaların mükəmməl vəhdətini
+                    əks etdirir. Heç bir düz xəttin olmadığı bu bina gələcəyə doğru axan enerjini simvolizə edir.</p>
+            </div>
+        </section>
+
+        <section class="page" id="p2">
+            <div class="zaha-section">
+                <img src="https://static.dezeen.com/uploads/2016/03/zaha-hadid-portrait-mary-mccartney-dezeen-ban.jpg"
+                    class="zaha-portrait" alt="Zaha Hadid">
+                <div class="zaha-bio">
+                    <h2>Zaha Hadid – Memarlığın Kraliçası</h2>
+                    <p>Zaha Hadid (1950–2016) Pritzker Memarlıq Mükafatını qazanan ilk qadın memardır. "Əyrilərin
+                        kraliçası" adlandırılan Hadid, futuristik və dekonstruktivist dizaynları ilə dünyanı
+                        dəyişmişdir.</p>
+                </div>
+
+                <h3 style="color: var(--accent); margin-top: 30px;">Dünyadakı Digər Şahəsərləri</h3>
+                <div class="works-grid">
+                    <div class="work-card">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="MAXXI Museum">
+                        <p>MAXXI Muzeyi, Roma</p>
+                    </div>
+                    <div class="work-card">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="Guangzhou Opera House">
+                        <p>Quançjou Opera Evi, Çin</p>
+                    </div>
+                    <div class="work-card">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="London Aquatics Centre">
+                        <p>Su İdmanı Mərkəzi, London</p>
+                    </div>
+
+                </div>
+            </div>
+            <div class="content" style="margin-top: 20px;">
+                <p>Hadid Azərbaycanda da layihə gerçəkləndirmişdir. Bakıdakı Heydər Əliyev Mərkəzinin dizaynı ona
+                    məxsusdur. O,2014-cü ildə Heydər Əliyev mərkəzinin dizaynına görə London muzeyinin mükafatına layiq
+                    görülüb.
+
+                    O, Azərbaycan Memarlar İttifaqının Fəxri üzvü seçilmiş və akademik Mikayıl Hüseynov adına medalla
+                    təltif olunmuşdur.
+                    Onun bütün tikililərində "asılılıq" və "sərbəstlik" hissi duyulur. Hadid memarlığı sadəcə bina
+                    tikmək
+                    deyil, yeni bir dünya yaratmaq kimi görürdü.</p>
+            </div>
+        </section>
+
+        <section class="page" id="p3">
+            <div class="content">
+                <h2>Daxili dünya – Axın və harmoniya</h2>
+                <p>İçəridə pilləkənlər, tavanlar və divarlar bir-birinə qovuşur. Maye kimi axan məkanlar yeni nəslin
+                    yaradıcılığını ilhamlandırır.</p>
+
+            </div>
+            <div class="photocontent" style="margin-top: 20px">
+                <p>Mərkəzin loqosu Azərbaycanın keçmişdən gələcəyə doğru baxışlarını, Azərbaycandakı tərəqqini, ölkənin
+                    sabahını simvolizə edir. Mərkəzin loqosunun rəngi – gümüşü rəng özündə bütün maneələri aşmağı,
+                    hədəfə doğru addımlamağı ehtiva edir. Gümüşü rəng liderlik, mübarizlik, dinamiklik, müdriklik,
+                    şəffaflıq, inkişaf və innovasiya rəmzidir.
+
+                    Loqonun xətləri Heydər Əliyev Mərkəzinin binasının anlamı ilə həmahənglik yaradaraq Azərbaycanın
+                    dinamik inkişafını, beynəlxalq aləmdəki birincilik uğrunda hədəflərini, Vətənə, xalqa bağlılığı
+                    yaşatmaq kimi dəyərlərlə gələcəyə irəliləyişi təcəssüm etdirir.</p>
+            </div>
+
+            <div class="grid">
+                <div class="grid-item"><img
+                        src="https://res.cloudinary.com/indonesiadesign/image/upload/f_auto,fl_progressive/2018/01/HAC_Interior_photo-by-HuftonCrow-2.jpg"
+                        alt="İnteryer 1"></div>
+                <div class="grid-item"><img src="https://worldarchitecture.org/cdnimgfiles/extupload/H.AliyevMuseum.jpg"
+                        alt="Muzey"></div>
+                <div class="grid-item"><img
+                        src="https://images.squarespace-cdn.com/content/v1/6347183ab037ef4208c251e3/1dba6d2e-9380-4fc5-ba7a-776a44f6a487/heydar-aliyev-center-giuseppe-carta-exhibition-anna-sol.jpg"
+                        alt="Sərgi"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="nav">
+        <button class="nav-btn prev-btn" onclick="changePage(-1)">←</button>
+        <button class="nav-btn next-btn" onclick="changePage(1)">→</button>
+    </nav>
+
+    <script>
+        let current = 0;
+        const pages = document.querySelectorAll('.page');
+        const gridItems = document.querySelectorAll('.grid-item');
+
+        function changePage(dir) {
+            const old = current;
+            current = (current + dir + pages.length) % pages.length;
+
+            pages[old].classList.remove('active');
+            <!-- Navbar-ın içərisinə və ya yuxarı sağa əlavə et -->
+
+            if (dir > 0) {
+                pages[old].style.transform = "translateX(-100%)";
+            } else {
+                pages[old].style.transform = "translateX(100%)";
+            }
+
+            pages[current].classList.add('active');
+            pages[current].style.transform = "translateX(0)";
+            pages[current].scrollTop = 0;
+
+            if (current === 2) {
+                gridItems.forEach((item, i) => {
+                    setTimeout(() => item.classList.add('visible'), 500 + i * 200);
+                });
+            } else {
+                gridItems.forEach(item => item.classList.remove('visible'));
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') changePage(1);
+            if (e.key === 'ArrowLeft') changePage(-1);
+        });
+    </script>
+
+</body>
+
+</html>
